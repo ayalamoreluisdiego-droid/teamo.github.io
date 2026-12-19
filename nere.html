@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ✏️ CAMBIA: título de la pestaña del navegador -->
+<title>Para ti, mi amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== COLORES (puedes ajustarlos aquí) ===== */
+  :root{
+    --rosa:#f9d5dc;      /* rosa pastel */
+    --rosa-fuerte:#f2a7b6;
+    --rojo:#d9566b;      /* rojo suave */
+    --crema:#fff8f1;     /* blanco crema */
+    --coral:#f28b82;
+    --dorado:#c9a15a;
+    --texto:#6b3b45;
+    --sombra:0 14px 40px rgba(217,86,107,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif; color:var(--texto); line-height:1.7;
+    background:linear-gradient(160deg,#fff3ee 0%,var(--rosa) 55%,#fbe3e6 100%);
+    background-attachment:fixed; min-height:100vh; overflow-x:hidden;
+  }
+  h1,h2{font-family:'Playfair Display',serif;font-weight:700}
+  .script{font-family:'Dancing Script',cursive}
+
+  /* ===== PÉTALOS Y CORAZONES FLOTANTES ===== */
+  #petalos{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .petalo{position:absolute;top:-8vh;opacity:.7;animation:caer linear infinite}
+  .petalo.flor{width:14px;height:18px;background:var(--rosa-fuerte);border-radius:80% 0 80% 0}
+  .petalo.cora{color:var(--rojo);line-height:1}
+  @keyframes caer{
+    0%{transform:translateY(0) translateX(0) rotate(0)}
+    50%{transform:translateY(55vh) translateX(40px) rotate(180deg)}
+    100%{transform:translateY(112vh) translateX(-30px) rotate(360deg)}
+  }
+
+  main{position:relative;z-index:2}
+  section{padding:80px 20px;max-width:1050px;margin:0 auto}
+  .titulo-seccion{text-align:center;font-size:clamp(1.9rem,5vw,2.8rem);color:var(--rojo);margin-bottom:8px}
+  .sub{text-align:center;font-size:1.5rem;color:var(--dorado);margin-bottom:40px}
+
+  /* ===== PANTALLA DE BIENVENIDA (el sobre) ===== */
+  #bienvenida{
+    position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:24px;
+    background:linear-gradient(160deg,#fff3ee,var(--rosa));
+    transition:opacity 1s ease,visibility 1s;
+  }
+  #bienvenida.oculta{opacity:0;visibility:hidden}
+  #bienvenida h1{font-size:clamp(2rem,7vw,3.6rem);color:var(--rojo);max-width:14em;margin-bottom:10px}
+  #bienvenida .script{font-size:clamp(1.4rem,4vw,2rem);color:var(--dorado);margin-bottom:34px}
+
+  .sobre{position:relative;width:min(300px,78vw);aspect-ratio:3/2;cursor:pointer;
+    filter:drop-shadow(0 18px 24px rgba(217,86,107,.25));transition:transform .4s}
+  .sobre:hover{transform:translateY(-6px) rotate(-1.5deg)}
+  .sobre .cuerpo{position:absolute;inset:0;background:var(--crema);border-radius:8px;border:1.5px solid var(--dorado)}
+  .sobre .solapa{position:absolute;left:0;right:0;top:0;height:60%;background:#fdebea;
+    clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0;transform-origin:top;
+    transition:transform .7s ease;z-index:2}
+  .sobre .sello{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:3;
+    width:54px;height:54px;border-radius:50%;background:var(--rojo);color:#fff;
+    display:grid;place-items:center;font-size:1.6rem;box-shadow:0 4px 10px rgba(0,0,0,.2);
+    animation:latido 1.6s ease-in-out infinite}
+  .sobre.abierto .solapa{transform:rotateX(180deg)}
+  .sobre.abierto .sello{opacity:0;transition:opacity .3s}
+  @keyframes latido{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+
+  .btn{
+    margin-top:34px;border:none;cursor:pointer;font:500 1rem 'Poppins',sans-serif;color:#fff;
+    background:linear-gradient(135deg,var(--coral),var(--rojo));padding:14px 34px;border-radius:50px;
+    box-shadow:var(--sombra);transition:transform .3s,box-shadow .3s;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 40px rgba(217,86,107,.35)}
+
+  /* ===== ENCABEZADO ===== */
+  header.hero{text-align:center;padding:90px 20px 20px}
+  header.hero .script{font-size:clamp(1.5rem,4vw,2.2rem);color:var(--dorado)}
+  header.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);color:var(--rojo);line-height:1.15}
+
+  /* ===== CARTA ===== */
+  .carta{
+    background:rgba(255,248,241,.85);backdrop-filter:blur(8px);
+    border:1px solid rgba(201,161,90,.5);border-radius:26px;box-shadow:var(--sombra);
+    padding:clamp(28px,6vw,60px);max-width:720px;margin:0 auto;position:relative;
+    background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(242,167,182,.25) 32px);
+  }
+  .carta::before{content:"♥";position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    width:44px;height:44px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center}
+  .carta .saludo{font-size:2rem;color:var(--rojo);margin-bottom:12px}
+  .carta p{margin-bottom:16px;font-size:1.02rem}
+  .carta .firma{font-size:2rem;color:var(--rojo);text-align:right;margin-top:24px}
+
+  /* ===== GALERÍA POLAROID ===== */
+  .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px 26px;padding:10px}
+  .polaroid{
+    background:#fff;padding:14px 14px 20px;border-radius:6px;box-shadow:var(--sombra);
+    transition:transform .4s,box-shadow .4s;
+  }
+  .polaroid:nth-child(odd){transform:rotate(-3deg)}
+  .polaroid:nth-child(even){transform:rotate(2.5deg)}
+  .polaroid:hover{transform:rotate(0) scale(1.06);box-shadow:0 22px 50px rgba(217,86,107,.32);z-index:3}
+  .polaroid .marco{aspect-ratio:1/1;overflow:hidden;border-radius:3px;
+    background:linear-gradient(135deg,var(--rosa),#ffe9d6);display:grid;place-items:center;color:var(--rosa-fuerte);font-size:3rem}
+  .polaroid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .polaroid:hover img{transform:scale(1.07)}
+  .polaroid figcaption{text-align:center;margin-top:14px}
+  .polaroid .fecha{font-size:.8rem;color:var(--dorado);font-weight:500}
+  .polaroid .frase{font-family:'Dancing Script',cursive;font-size:1.45rem;color:var(--rojo);line-height:1.2}
+
+  /* ===== VIDEOS ===== */
+  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+  .video-card{background:rgba(255,248,241,.85);border:1px solid rgba(201,161,90,.5);
+    border-radius:24px;padding:16px;box-shadow:var(--sombra);transition:transform .3s}
+  .video-card:hover{transform:translateY(-6px)}
+  .video-card video{width:100%;border-radius:16px;background:#3a1f26;display:block;aspect-ratio:16/9}
+  .video-card h3{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--rojo);margin:12px 6px 2px}
+  .video-card p{font-size:.9rem;margin:0 6px 6px}
+
+  footer{text-align:center;padding:50px 20px 110px;font-size:1.6rem;color:var(--rojo)}
+
+  /* ===== BOTÓN FLOTANTE DE MÚSICA ===== */
+  #musica{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+    background:rgba(255,248,241,.92);backdrop-filter:blur(8px);border:1px solid var(--dorado);
+    border-radius:50px;padding:8px 18px 8px 8px;box-shadow:var(--sombra);cursor:pointer;
+    font:400 .85rem 'Poppins',sans-serif;color:var(--texto)}
+  #musica .disco{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--rojo));
+    color:#fff;display:grid;place-items:center;font-size:1.1rem}
+  #musica.sonando .disco{animation:girar 4s linear infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+
+  :focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:560px){section{padding:56px 16px}#musica span{display:none}#musica{padding:8px}}
+</style>
+</head>
+
+<body>
+<div id="petalos" aria-hidden="true"></div>
+
+<!-- ===== PANTALLA DE BIENVENIDA ===== -->
+<div id="bienvenida">
+  <!-- ✏️ CAMBIA: título y subtítulo de bienvenida -->
+  <h1>Tengo algo especial para ti</h1>
+  <p class="script">hecho con todo mi amor</p>
+
+  <div class="sobre" id="sobre" aria-hidden="true">
+    <div class="cuerpo"></div><div class="solapa"></div><div class="sello">♥</div>
+  </div>
+
+  <!-- ✏️ CAMBIA: texto del botón -->
+  <button class="btn" id="abrir">Haz clic para abrir tu sorpresa</button>
+</div>
+
+<main>
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="hero">
+    <p class="script">Para la persona que más quiero</p>
+    <!-- ✏️ CAMBIA: el nombre de tu novia -->
+    <h1>Para ti, NERE</h1>
+  </header>
+
+  <!-- ===== CARTA ===== -->
+  <section id="carta">
+    <h2 class="titulo-seccion">Una carta para ti</h2>
+    <p class="sub script">bueno, aqui ... de nuevo, si I'm here</p>
+    <article class="carta">
+      <!-- ✏️ CAMBIA: todo el texto de la carta -->
+      <p class="saludo script">hay Noemi...</p>
+      <p>Hay dìas en los que yo no logro entender del todo porque ocurren esos momentos que pueden ser algo incomodos para ambos. No lo se.... lo unico que se esque</p>
+      <p > desde que vos llego a mi vida, se siente otro ambiente, los dias parecen tener distinto color al que solia conocer. sus risas, sus abrazos, sus besos, y podria seguir, sos una chica con muchas buenas cualidadades, aunque todo en el amor no es perfecto, agradezco a pesar de todo estar el uno para el otro</p>
+      <p>seria mas facil para mi responder como un "Okey" a ese mensaje que envio, quiza lo iba a ser, pero, "te amo" como podria?, a pesar de todo lo que paso un martes y especialmente el miercoles, es asunto mio, pero no podria, por eso quise hacerte algo que guardara un poquito, muy poco de todo lo que hemos pasado, queria seleccionar mas fotos pero el internet no me ayuda, ademas no quiero tardar mucho ya que no quiero que pienses que no respondi a su mensaje..... a pesar de mis emociones siempre estare agradecido con usted.....</p>
+      <p>Eres lo más bonito que me ha pasado.</p>
+      <p class="firma script">Luis ♥</p>
+    </article>
+  </section>
+
+  <!-- ===== GALERÍA (4 FOTOS) ===== -->
+  <section id="recuerdos">
+    <h2 class="titulo-seccion">Nuestros recuerdos</h2>
+    <p class="sub script">pequeños instantes que guardo en el corazón</p>
+    <div class="galeria">
+
+      <!-- ✏️ CAMBIA en cada foto: el nombre del archivo en src, la fecha y la frase -->
+      <figure class="polaroid">
+        <div class="marco"><img src="LOVE/MULTIMEDIA/PHOTOS/01.jpg" alt="Nuestro recuerdo 1" onerror="this.style.display='none'"><!-- ♥ se ve si falta la foto -->♥</div>
+        <figcaption><div class="fecha"></div><div class="frase">I</div></figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <div class="marco"><img src="LOVE/MULTIMEDIA/PHOTOS/02.jpg" alt="Nuestro recuerdo 2" onerror="this.style.display='none'">♥</div>
+        <figcaption><div class="fecha"></div><div class="frase">LOVE YOU</div></figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <div class="marco"><img src="LOVE/MULTIMEDIA/PHOTOS/03.jpg" alt="Nuestro recuerdo 3" onerror="this.style.display='none'">♥</div>
+        <figcaption><div class="fecha"></div><div class="frase">SO </div></figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <div class="marco"><img src="LOVE/MULTIMEDIA/PHOTOS/04.jpg" alt="Nuestro recuerdo 4" onerror="this.style.display='none'">♥</div>
+        <figcaption><div class="fecha"></div><div class="frase">MUCH</div></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ===== VIDEOS (2) ===== -->
+  <section id="videos">
+    <h2 class="titulo-seccion">Momentos especiales</h2>
+    <p class="sub script">para revivirlos juntos</p>
+    <div class="videos">
+
+      <!-- ✏️ CAMBIA: nombre del archivo en src, título y descripción -->
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="LOVE/MULTIMEDIA/VIDEOS/01.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+
+      </div>
+
+      <div class="video-card">
+        <video controls preload="metadata" playsinline>
+          <source src="LOVE/MULTIMEDIA/VIDEOS/02.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ✏️ CAMBIA: mensaje final -->
+  <footer class="script">Te amo, hoy y siempre ♥</footer>
+</main>
+
+<!-- ===== REPRODUCTOR DE MÚSICA ===== -->
+<audio id="audio" loop preload="auto">
+  <!-- ✏️ CAMBIA: el nombre de tu canción -->
+  <source src="MUSIC/cancion_ejemplo.mp3" type="audio/mpeg">
+</audio>
+<button id="musica" type="button" aria-label="Reproducir o pausar la música">
+  <div class="disco">♪</div><span id="musicaTexto">Nuestra canción</span>
+</button>
+
+<script>
+  /* ===== PÉTALOS Y CORAZONES ===== */
+  (function(){
+    const cont = document.getElementById('petalos');
+    const total = window.innerWidth < 600 ? 14 : 26;   // ✏️ cantidad de pétalos
+    for(let i=0;i<total;i++){
+      const p = document.createElement('span');
+      const esCorazon = Math.random() < 0.35;
+      p.className = 'petalo ' + (esCorazon ? 'cora' : 'flor');
+      if(esCorazon){ p.textContent = '♥'; p.style.fontSize = (10 + Math.random()*14) + 'px'; }
+      p.style.left = Math.random()*100 + 'vw';
+      p.style.animationDuration = (12 + Math.random()*14) + 's';
+      p.style.animationDelay = (-Math.random()*20) + 's';
+      cont.appendChild(p);
+    }
+  })();
+
+  /* ===== MÚSICA ===== */
+  const audio = document.getElementById('audio');
+  const btnMusica = document.getElementById('musica');
+  const textoMusica = document.getElementById('musicaTexto');
+
+  function estado(sonando){
+    btnMusica.classList.toggle('sonando', sonando);
+    textoMusica.textContent = sonando ? 'Pausar' : 'Nuestra canción';
+  }
+  btnMusica.addEventListener('click', () => {
+    if(audio.paused){ audio.play().then(()=>estado(true)).catch(()=>{}); }
+    else { audio.pause(); estado(false); }
+  });
+
+  /* ===== ABRIR LA SORPRESA ===== */
+  const bienvenida = document.getElementById('bienvenida');
+  const sobre = document.getElementById('sobre');
+  function abrir(){
+    sobre.classList.add('abierto');
+    audio.play().then(()=>estado(true)).catch(()=>{});  // la música empieza con el clic
+    setTimeout(()=>bienvenida.classList.add('oculta'), 800);
+  }
+  document.getElementById('abrir').addEventListener('click', abrir);
+  sobre.addEventListener('click', abrir);
+</script>
+</body>
+</html>
